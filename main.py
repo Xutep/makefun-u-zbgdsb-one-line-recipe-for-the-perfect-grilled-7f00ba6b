@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Write the one-line grilled cheese recipe entry."""
 
+import os
 from pathlib import Path
 
 RECIPE = (
@@ -25,7 +26,7 @@ def validate(text: str) -> str:
 
 def main() -> None:
     text = validate(RECIPE)
-    output = Path("/output/entry.txt")
+    output = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(text, encoding="utf-8")
 
